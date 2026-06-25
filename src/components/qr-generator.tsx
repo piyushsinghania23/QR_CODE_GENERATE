@@ -241,7 +241,12 @@ export function QRGenerator() {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Enter' && !event.shiftKey && !event.metaKey && !event.ctrlKey) {
+      const target = event.target;
+      const isTypingTarget =
+        target instanceof HTMLElement &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
+
+      if (event.key === 'Enter' && !event.shiftKey && !event.metaKey && !event.ctrlKey && !isTypingTarget) {
         event.preventDefault();
         void handleGenerate();
       }
